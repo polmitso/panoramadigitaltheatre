@@ -6,7 +6,7 @@ const L = t[lang];
 const tix = size === 'large' ? ticketUrl(p) : '';
 const when = p.start ? `${L.from} ${formatDate(p.start)}${p.end ? ' · ' + L.until + ' ' + formatDate(p.end) : ''}` : '';
 ---
-<article class:list={['card', `card-${size}`]}>
+<article class:list={['card', `card-${size}`]} data-status={p.status}>
   <a class="card-poster" href={routes[lang].detail(p.slug)} tabindex="-1" aria-hidden="true">
     {p.poster ? <img src={p.poster} alt="" loading="lazy"/> : <span>PANORAMA</span>}
   </a>
