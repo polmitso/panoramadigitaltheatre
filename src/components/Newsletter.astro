@@ -59,6 +59,7 @@ const T = en
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || f.dataset.err);
         msg.textContent = f.dataset.ok; f.reset();
+        (window.vtq = window.vtq || []).push(['CompleteRegistration', { content_name: 'newsletter' }]); // Meta, only with cookie consent
         try { window.umami?.track('Newsletter εγγραφή', { site: f.dataset.site }); } catch {}
       } catch (err) { msg.textContent = err.message || f.dataset.err; msg.classList.add('err'); }
       finally { btn.disabled = false; }

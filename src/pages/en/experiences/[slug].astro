@@ -7,4 +7,4 @@ const { current, archive } = await experiences('en');
 const p = [...current, ...archive].find((x) => x.slug === Astro.params.slug);
 if (!p) return Astro.redirect(routes['en'].list, 302);
 ---
-<Site lang="en" title={p.title}><Detail p={p} lang="en"/></Site>
+<Site lang="en" title={p.title} view={{ content_name: p.title }}><Detail p={p} lang="en"/></Site>

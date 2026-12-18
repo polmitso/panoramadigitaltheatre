@@ -1,0 +1,48 @@
+---
+// «Πολιτική cookies» (EL/EN). Same text on the 4 sites; site name, contact email and the extra necessary items come as props.
+// Keep it in step with /consent.js (categories and tools).
+const { lang = 'el', site = "Panorama Digital Theatre", email = "info@panorama.com.gr", extra = [] } = Astro.props;
+const en = lang === 'en';
+const updated = '18/12/2026';
+---
+<main class="wrap page legalPage">
+  {en ? (
+    <>
+      <h1>Cookie policy</h1>
+      <p>This page explains which cookies and similar technologies the website of {site} uses, why, and how you can change your choice at any time. Last updated: {updated}.</p>
+      <h2>What cookies are</h2>
+      <p>Cookies are small files that a website stores in your browser. Similar technologies (such as the browser's local storage) work the same way. Some are needed for the website to work; others are used only if you agree.</p>
+      <h2>Categories</h2>
+      <table><thead><tr><th>Category</th><th>What it is for</th><th>Tools</th></tr></thead><tbody>
+        <tr><td>Necessary</td><td>They make the website work. They are always on.</td><td>Your cookie choice (vt_cookie_consent){extra.map((x) => <>, {x.en}</>)}.</td></tr>
+        <tr><td>Statistics</td><td>They show us how the website is used, so that we can improve it.</td><td>We use Umami, which counts visits anonymously and stores no cookies, so it does not need your consent. If we add another statistics tool, it will run only if you accept this category.</td></tr>
+        <tr><td>Marketing</td><td>They measure our ads and help us show relevant content and ads on other websites and social media.</td><td>Meta Pixel (Facebook / Instagram) by Meta Platforms Ireland Ltd — cookies such as _fbp and fr, for up to 90 days. Only if you accept this category.</td></tr>
+      </tbody></table>
+      <h2>Your choice</h2>
+      <p>On your first visit we ask what you accept. Nothing in Statistics or Marketing runs before you say yes. You can change your choice at any time:</p>
+      <button type="button" class="btnLink" data-cookie-settings>Cookie settings</button>
+      <p>You can also delete cookies from your browser settings.</p>
+      <h2>Contact</h2>
+      <p>For any question: <a href={'mailto:' + email}>{email}</a></p>
+    </>
+  ) : (
+    <>
+      <h1>Πολιτική cookies</h1>
+      <p>Εδώ εξηγούμε ποια cookies και παρόμοιες τεχνολογίες χρησιμοποιεί ο ιστότοπος του {site}, για ποιο λόγο, και πώς μπορείτε να αλλάξετε την επιλογή σας όποτε θέλετε. Τελευταία ενημέρωση: {updated}.</p>
+      <h2>Τι είναι τα cookies</h2>
+      <p>Τα cookies είναι μικρά αρχεία που αποθηκεύει ένας ιστότοπος στον browser σας. Παρόμοιες τεχνολογίες (όπως η τοπική αποθήκευση του browser) λειτουργούν με τον ίδιο τρόπο. Κάποια χρειάζονται για να λειτουργεί ο ιστότοπος· τα υπόλοιπα χρησιμοποιούνται μόνο αν συμφωνήσετε.</p>
+      <h2>Κατηγορίες</h2>
+      <table><thead><tr><th>Κατηγορία</th><th>Σε τι χρησιμεύει</th><th>Εργαλεία</th></tr></thead><tbody>
+        <tr><td>Απαραίτητα</td><td>Για να λειτουργεί ο ιστότοπος. Είναι πάντα ενεργά.</td><td>Η επιλογή σας για τα cookies (vt_cookie_consent){extra.map((x) => <>, {x.el}</>)}.</td></tr>
+        <tr><td>Στατιστικά</td><td>Μας δείχνουν πώς χρησιμοποιείται ο ιστότοπος, ώστε να τον βελτιώνουμε.</td><td>Χρησιμοποιούμε το Umami, που μετρά τις επισκέψεις ανώνυμα και δεν αποθηκεύει cookies, γι' αυτό δεν χρειάζεται συναίνεση. Αν προσθέσουμε άλλο εργαλείο στατιστικών, θα λειτουργεί μόνο αν αποδεχτείτε αυτή την κατηγορία.</td></tr>
+        <tr><td>Marketing</td><td>Μετρούν τις διαφημίσεις μας και μας βοηθούν να σας δείχνουμε σχετικό περιεχόμενο και διαφημίσεις σε άλλους ιστότοπους και social media.</td><td>Meta Pixel (Facebook / Instagram) της Meta Platforms Ireland Ltd — cookies όπως _fbp και fr, έως 90 ημέρες. Μόνο αν αποδεχτείτε αυτή την κατηγορία.</td></tr>
+      </tbody></table>
+      <h2>Η επιλογή σας</h2>
+      <p>Στην πρώτη σας επίσκεψη σας ρωτάμε τι αποδέχεστε. Τίποτα από τα Στατιστικά ή το Marketing δεν λειτουργεί πριν πείτε ναι. Μπορείτε να αλλάξετε την επιλογή σας όποτε θέλετε:</p>
+      <button type="button" class="btnLink" data-cookie-settings>Ρυθμίσεις cookies</button>
+      <p>Μπορείτε επίσης να διαγράψετε τα cookies από τις ρυθμίσεις του browser σας.</p>
+      <h2>Επικοινωνία</h2>
+      <p>Για οποιαδήποτε ερώτηση: <a href={'mailto:' + email}>{email}</a></p>
+    </>
+  )}
+</main>
