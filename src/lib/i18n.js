@@ -12,6 +12,7 @@ export const pairs = [
   ['/pos-tha-erthete', '/en/getting-here'],
   ['/epikoinonia', '/en/contact'],
   ['/prosfores', '/en/offers'],
+  ['/cookies', '/en/cookies'],
 ];
 
 export const t = {

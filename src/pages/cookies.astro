@@ -1,0 +1,7 @@
+---
+import Site from '../layouts/Site.astro';
+import CookiePolicy from '../components/CookiePolicy.astro';
+import { venueInfo } from '../lib/pocketbase.js';
+const venue = await venueInfo();
+---
+<Site lang="el" title="Πολιτική cookies"><CookiePolicy lang="el" email={venue.email || undefined}/></Site>
