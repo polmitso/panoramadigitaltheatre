@@ -4,7 +4,7 @@
              data-schools="^/(scholeia|en/schools)"></script>
    · Categories: necessary (always), statistics, marketing. The choice is kept in localStorage «vt_cookie_consent».
    · Marketing = Meta Pixel (later also Google Ads, TikTok… — add them in loadMarketing()). Nothing loads before «yes».
-   · Statistics: Umami needs no cookies and runs regardless; the category is there for future tools.
+   · Statistics: Umami needs no cookies and runs regardless. Google Analytics (data-ga="G-…") loads only with «yes».
    · Events: pages push to window.vtq — vtq.push(['Lead', {…}]) — and they are sent only if marketing is accepted.
      Automatic: tickets links (More.com…) → InitiateCheckout, tel:/mailto: → Contact, <meta name="vt-view"> → ViewContent.
    · Any element with [data-cookie-settings] opens the settings again (footer link). */
@@ -43,6 +43,18 @@
       const view = document.querySelector('meta[name="vt-view"]');
       if (view) { try { window.fbq('track', 'ViewContent', JSON.parse(view.content)); } catch (e) { console.warn('[consent] vt-view', e); } }
       flush();
+    }
+  }
+  // ---------- Statistics tools ----------
+  let gaOn = false;
+  function loadStatistics() {
+    const ga = opt('ga');
+    if (ga && !gaOn) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date()); window.gtag('config', ga);
+      document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga) }));
+      gaOn = true;
     }
   }
   // ---------- Events ----------
@@ -85,11 +97,12 @@
   const el = (t, a = {}, ...kids) => { const n = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); } for (const k of kids) if (k) n.append(k); return n; };
   let bar = null, dialog = null;
   function choose(c) {
-    const had = consent && consent.marketing;
+    const had = consent && consent.marketing, hadStats = consent && consent.statistics;
     consent = { statistics: !!c.statistics, marketing: !!c.marketing };
     write(consent);
     bar && bar.remove(); bar = null;
     if (dialog && dialog.open) dialog.close();
+    if (consent.statistics) loadStatistics(); else if (hadStats && gaOn) return location.reload();
     if (consent.marketing) loadMarketing(); else { queue.length = 0; if (had && pixelOn) location.reload(); }
   }
   function settings() {
@@ -122,7 +135,7 @@
   function start() {
     document.head.append(el('style', { text: css }));
     document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-cookie-settings]')) { e.preventDefault(); settings(); } });
-    if (!consent) banner(); else if (consent.marketing) loadMarketing();
+    if (!consent) banner(); else { if (consent.statistics) loadStatistics(); if (consent.marketing) loadMarketing(); }
   }
   window.vtConsent = { open: settings, get: () => consent };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
