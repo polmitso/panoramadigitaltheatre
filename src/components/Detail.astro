@@ -13,6 +13,10 @@ const D = en
   : { watch: 'ΔΕΙΤΕ ΤΟ TRAILER', about: 'Λίγα λόγια', credits: 'Συντελεστές', cast: p.type === 'live' ? 'Παίζουν' : 'Συμμετέχουν', photos: 'Φωτογραφίες', when: 'Πότε', duration: 'Διάρκεια', ages: 'Ηλικίες', prices: 'Εισιτήρια', where: 'Πού', map: 'Χάρτης', directions: 'Πώς θα έρθετε' };
 const trailer = youtubeEmbed(p.trailer_url);
 const tix = ticketUrl(p);
+// Productions with their own mini site (static, in /public/…): a button next to «Εισιτήρια».
+const norm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const mini = /gkreko|greco|γκρεκο/.test(norm(p.slug) + ' ' + norm(p.title)) ? '/elgreco/' : '';
+const miniLabel = en ? 'Visit the mini site' : 'Δείτε το mini site';
 const crew = credits(p.credits);
 const cast = lines(p.cast).join(', ');
 const prices = lines(p.prices);
@@ -30,6 +34,7 @@ const mapQ = encodeURIComponent(`${v.address || 'Λεωφόρος Μίκη Θε�
       {p.short_description && <p class="lead">{p.short_description}</p>}
       <div class="actions">
         {tix && <a class="btn btn-accent" href={tix} target="_blank" rel="noopener">{L.tickets} ↗</a>}
+        {mini && <a class="btn btn-line" href={mini}>{miniLabel} →</a>}
         {trailer && <a class="btn btn-line" href="#trailer">▶ {D.watch}</a>}
       </div>
     </div>
@@ -63,6 +68,7 @@ const mapQ = encodeURIComponent(`${v.address || 'Λεωφόρος Μίκη Θε�
           <div class="dp-row"><h3>{D.prices}</h3>
             {prices.length > 0 && <ul class="dp-prices">{prices.map((x) => <li>{x}</li>)}</ul>}
             {tix && <a class="btn btn-accent dp-btn" href={tix} target="_blank" rel="noopener">{L.tickets} ↗</a>}
+            {mini && <a class="btn btn-line dp-btn" href={mini}>{miniLabel} →</a>}
           </div>
         )}
         <div class="dp-row"><h3>{D.where}</h3>
